@@ -1,0 +1,25 @@
+{
+    "target_sampling_frequency": 200,
+    "window_seconds": 5,
+    "window_samples": 1000,
+    "high_pass_hz": 0.5,
+    "maximum_interpolation_seconds": 0.5,
+    "seed": 42,
+    "quality_mapping": {
+        "CLEAN": 0,
+        "N1": 1,
+        "N2": 2
+    },
+    "record_af_label_mapping": {
+        "1": "AF annotated at record level",
+        "0": "EVENTS:None (candidate negative; not confirmed NSR)",
+        "-1": "Other or ambiguous events"
+    },
+    "window_af_labels": "Not yet verified; requires temporal annotation inspection",
+    "split_unit": "recording_id",
+    "split_proportions": {
+        "train": 0.7,
+        "validation": 0.15,
+        "test": 0.15
+    }
+}
