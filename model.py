@@ -138,6 +138,29 @@ class ECGResNetBackbone(nn.Module):
         x = torch.flatten(x, start_dim=1)
 
         return x
+    
+
+# Classifier that uses the ECGResNetBackbone to actually determine AF or NSR (baseline)
+class ECGClassifier(nn.Module):
+
+    def __init__(self, num_classes=2):
+        super().__init__()
+
+        self.backbone = ECGResNetBackbone(
+            input_channels=1,
+            dropout=0.2
+        )
+
+        self.classifier = nn.Linear(
+            self.backbone.feature_dim,
+            num_classes
+        )
+
+    def forward(self, x):
+        features = self.backbone(x)
+        output = self.classifier(features)
+        return output
+
 
 
 class MultiTaskECGResNet(nn.Module):
