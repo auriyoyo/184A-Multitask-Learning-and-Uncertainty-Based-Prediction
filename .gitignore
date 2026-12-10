@@ -1,3 +1,3 @@
 # .gitignore
-DATA/
+all_data/
 project/src/processed/X.npy
